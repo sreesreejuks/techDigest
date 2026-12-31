@@ -2,7 +2,7 @@
 
 A public, source-linked archive of technology, cybersecurity, infrastructure and space-science briefings, designed for [Markdown Explorer v2](https://github.com/sreesreejuks/markdown-explorer-v2).
 
-> **Editorial status:** Phase 1 is manually curated. No scheduled GitHub publication is configured. Articles are research summaries, not production change approvals.
+> **Editorial status:** Daily briefings are proposed through reviewed pull requests; published editions appear after merge. Articles are research summaries, not production change approvals.
 
 ## Start reading
 
@@ -22,7 +22,7 @@ Cybersecurity and exploited vulnerabilities; Linux and supply-chain security; AW
 
 1. Open Markdown Explorer v2 and select **GitHub**.
 2. Enter `https://github.com/sreesreejuks/techDigest`.
-3. Leave the branch field empty after the first PR is merged, or enter `feature/phase-1-content-foundation` to review this proposal now.
+3. Leave the branch field empty to read the current `master` snapshot.
 4. Open `README.md` or `latest.md`, then follow the relative links.
 
 This repository uses standard Markdown only: headings, ordinary relative links, tables and checklists. The explorer imports a read-only snapshot of a **public** repository and does not automatically live-refresh after new commits; reopen/reimport when needed.
@@ -31,7 +31,7 @@ This repository uses standard Markdown only: headings, ordinary relative links, 
 
 - Never commit directly to `main` or `master`. Create a descriptive feature branch, then a pull request.
 - Review sources, dates, accuracy and links before merging.
-- No automatic publishing or third-party AI service is enabled in Phase 1.
+- Scheduled research may propose content-only PRs; merging remains manual until the guarded auto-merge policy is enabled.
 - Cite original sources; write new summaries rather than mirroring copyrighted articles.
 - See [publishing guidelines](docs/publishing-guidelines.md) for the detailed process.
 

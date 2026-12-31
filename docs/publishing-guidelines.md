@@ -24,7 +24,7 @@ Public technical news, security advisories, cloud/platform engineering, AI, open
 - Daily security path: `technology-security/YYYY/MM-month/YYYY-MM-DD.md`.
 - Example: `technology-security/2026/12-december/2026-12-31.md`.
 - Weekly space-science path: `astrophysics/YYYY/MM-month/YYYY-MM-DD.md`.
-- `latest.md` links to the newest **merged** daily edition; never add a new entry until the article is actually published.
+- Update `latest.md` and the archive index atomically with the new edition in its PR. On master, they point only to merged editions.
 - Every archive index links to real files. Avoid links to headings or files that do not exist.
 - Use stable, unique, simple heading names so GitHub-compatible anchors work across viewers.
 
@@ -34,9 +34,9 @@ Public technical news, security advisories, cloud/platform engineering, AI, open
 2. Add the edition, update its archive index, and change `latest.md` when appropriate.
 3. Review source integrity, Markdown links, dates, duplicate content, scope and accidental secrets.
 4. Open a pull request targeting the default branch. Review/approve before merging.
-5. **Never push or commit directly to main/master.** No automated merging or publication is enabled at Phase 1.
+5. **Never push or commit directly to main/master.** Scheduled content PRs may be created automatically; merge only after review and successful validation.
 6. After merge, re-open the repository in Markdown Explorer to read the new immutable snapshot.
 
 ## Scheduled task boundary
 
-Existing ChatGPT daily and weekly scheduled tasks remain untouched. Writing content into GitHub from those tasks is a separate Phase 3 integration and requires an explicit capability and security review.
+The existing daily ChatGPT task is configured to attempt publication through a content-only PR from 1 January 2027. The first unattended write must be verified by its actual scheduled result and GitHub PR. If access or validation is unavailable, deliver the briefing in chat without claiming publication. The weekly astrophysics task is unchanged. See [automation runbook](automation-runbook.md).

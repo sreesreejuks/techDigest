@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validate } from './validate.mjs';
+const date='2027-01-01', p='technology-security/2027/01-january/'+date+'.md';
+const files={'README.md':'# Home\n','latest.md':'# Latest\n\n[Edition]('+p+')\n','technology-security/README.md':'# Archive\n\n[Edition](2027/01-january/'+date+'.md)\n','astrophysics/README.md':'# Archive\n',[p]:'# Briefing — '+date+'\n\n**Edition:** '+date+'\n**Research cutoff:** '+date+' 08:00 IST\n\n## Executive summary\n\nTest.\n\n## Source register\n\n[Source](https://www.cisa.gov/)\n'};
+const opts={branch:'feature/digest-'+date,changes:[['A',p],['M','latest.md'],['M','technology-security/README.md']]};
+test('valid daily edition',()=>assert.deepEqual(validate(files,opts),[]));
+test('reject additional file changes',()=>assert.ok(validate(files,{...opts,changes:[...opts.changes,['M','README.md']]}).length));
+test('reject broken links and anchor',()=>assert.ok(validate({...files,[p]:files[p]+'\n[Broken](missing.md)\n[Anchor](#absent)\n'},opts).length>=2));
+test('reject missing index and placeholder',()=>assert.ok(validate({...files,'latest.md':'# Latest\n',[p]:files[p]+'\nYYYY-MM-DD'},opts).length>=2));
+test('reject invalid archive dates',()=>assert.ok(validate({...files,'technology-security/2027/02-february/2027-02-30.md':files[p]}).length));
