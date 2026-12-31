@@ -9,7 +9,7 @@ export function validate(files,{branch="",changes=[]}={}){
  const anchors=t=>{const counts=new Map(),result=new Set;for(const m of clean(t).matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)){const b=slug(m[1]),n=counts.get(b)||0;counts.set(b,n+1);result.add(n?`${b}-${n}`:b)}return result};
  const links=t=>[...clean(t).matchAll(/(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)/g)].map(m=>m[1]);
  const resolve=(p,h)=>{const a=h.startsWith("/")?[]:p.split("/").slice(0,-1);for(const b of h.split("/")){if(!b||b===".")continue;if(b===".."){if(!a.length)return null;a.pop()}else a.push(b)}return a.join("/")};
- const editions={"technology-security":[],astrophysics:[]};
+ const editions={"technology-security":[],astrophysics:[],"humanity-in-progress":[]};
  for(const [p,t] of Object.entries(files)){
   if(encodeURIComponent(t).replace(/%[0-9A-F]{2}/g,"x").length>1048576)fail(p,"exceeds 1 MiB");
   if(!/^#\s+\S/m.test(t))fail(p,"missing H1");
@@ -20,15 +20,16 @@ export function validate(files,{branch="",changes=[]}={}){
    const [raw,frag]=h.split("#",2);let target;try{target=raw?resolve(p,decodeURIComponent(raw)):p}catch{fail(p,`invalid link ${h}`);continue}
    if(!target||!(target in files)){fail(p,`missing target ${h}`);continue}if(frag&&!anchors(files[target]).has(frag))fail(p,`missing anchor ${h}`);
   }
-  const m=p.match(/^(technology-security|astrophysics)\/(\d{4})\/(\d{2}-[a-z]+)\/(\d{4}-\d{2}-\d{2})\.md$/);
-  if(/^(technology-security|astrophysics)\//.test(p)&&!p.endsWith("/README.md")&&!m)fail(p,"invalid archive path");
+  const m=p.match(/^(technology-security|astrophysics|humanity-in-progress)\/(\d{4})\/(\d{2}-[a-z]+)\/(\d{4}-\d{2}-\d{2})\.md$/);
+  if(/^(technology-security|astrophysics|humanity-in-progress)\//.test(p)&&!p.endsWith("/README.md")&&!m)fail(p,"invalid archive path");
   if(!m)continue;
   const [,kind,,,d]=m;
   if(!validDate(d)||p!==editionPath(kind,d))fail(p,"date/path mismatch");else editions[kind].push({p,d});
   if(!/^## Source register\s*$/m.test(t)||!links(t).some(l=>/^https:\/\//.test(l)))fail(p,"source register or HTTPS source missing");
   if(/YYYY-MM-DD|example\.org|Editorial status:\*\* Draft/i.test(t))fail(p,"template placeholder");
   if(kind==="technology-security"&&(!/^## Executive summary\s*$/m.test(t)||!/\*\*Research cutoff:\*\*/.test(t)||!/\*\*Edition:\*\*/.test(t)))fail(p,"missing metadata/summary");
-  if(kind==="astrophysics"&&!/\*\*Week covered:\*\*/.test(t))fail(p,"missing week coverage");
+  if((kind==="astrophysics"||kind==="humanity-in-progress")&&!/\*\*Week covered:\*\*/.test(t))fail(p,"missing week coverage");
+  if(kind==="humanity-in-progress"&&!/\*\*Research cutoff:\*\*/.test(t))fail(p,"missing research cutoff");
   if(d>="2027-01-01"&&!t.split("\n")[0].includes(d))fail(p,"new heading must contain ISO date");
  }
  for(const [kind,items] of Object.entries(editions)){
@@ -41,6 +42,11 @@ export function validate(files,{branch="",changes=[]}={}){
  if(/^feature\/digest-\d/.test(branch)){
   const d=branch.slice(15);if(!validDate(d))fail(branch,"invalid branch date");
   else{const expected=new Map([[editionPath("technology-security",d),"A"],["technology-security/README.md","M"],["latest.md","M"]]);for(const [status,p] of changes){if(expected.get(p)!==status)fail(p,`unexpected change (${status})`);expected.delete(p)}for(const p of expected.keys())fail(p,"required change missing");if(latest?.d!==d)fail(branch,"daily edition must be newest")}
+ }
+ if(/^feature\/humanity-\d/.test(branch)){
+  const d=branch.slice("feature/humanity-".length);
+  if(!validDate(d))fail(branch,"invalid branch date");
+  else{const expected=new Map([[editionPath("humanity-in-progress",d),"A"],["humanity-in-progress/README.md","M"]]);for(const [status,p] of changes){if(expected.get(p)!==status)fail(p,`unexpected weekly change (${status})`);expected.delete(p)}for(const p of expected.keys())fail(p,"required weekly change missing");const latest=editions["humanity-in-progress"].sort((a,b)=>b.d.localeCompare(a.d))[0];if(latest?.d!==d)fail(branch,"weekly edition must be newest")}
  }
  return errors
 }

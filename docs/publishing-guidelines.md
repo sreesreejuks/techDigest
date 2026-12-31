@@ -4,7 +4,7 @@
 
 ## Scope
 
-Public technical news, security advisories, cloud/platform engineering, AI, open source and weekly astrophysics. No employer-internal documents, credentials, account identifiers, private infrastructure details or unpublished incident data.
+Public technical news, security advisories, cloud/platform engineering, AI, open source weekly astrophysics and evidence-led Humanity in Progress. No employer-internal documents, credentials, account identifiers, private infrastructure details or unpublished incident data.
 
 ## Editorial standard
 
@@ -24,17 +24,18 @@ Public technical news, security advisories, cloud/platform engineering, AI, open
 - Daily security path: `technology-security/YYYY/MM-month/YYYY-MM-DD.md`.
 - Example: `technology-security/2026/12-december/2026-12-31.md`.
 - Weekly space-science path: `astrophysics/YYYY/MM-month/YYYY-MM-DD.md`.
+- Weekly Humanity in Progress path: `humanity-in-progress/YYYY/MM-month/YYYY-MM-DD.md`; update only its archive index and add the new edition.
 - Update `latest.md` and the archive index atomically with the new edition in its PR. On master, they point only to merged editions.
 - Every archive index links to real files. Avoid links to headings or files that do not exist.
 - Use stable, unique, simple heading names so GitHub-compatible anchors work across viewers.
 
 ## Change workflow
 
-1. Start from the current protected/default branch and create `feature/digest-YYYY-MM-DD` or `feature/weekly-space-YYYY-MM-DD`.
+1. Start from the current protected/default branch and create `feature/digest-YYYY-MM-DD` or `feature/weekly-space-YYYY-MM-DD` or `feature/humanity-YYYY-MM-DD`.
 2. Add the edition, update its archive index, and change `latest.md` when appropriate.
 3. Review source integrity, Markdown links, dates, duplicate content, scope and accidental secrets.
-4. Open a pull request targeting the default branch. Review/approve before merging.
-5. **Never push or commit directly to main/master.** Scheduled content PRs may be created automatically; merge only after review and successful validation.
+4. Open a pull request targeting the default branch. Review before merging; the authorized daily and Humanity in Progress tasks may merge their own strictly scoped PRs after successful checks without manual approval.
+5. **Never push or commit directly to main/master.** Scheduled content PRs may be created automatically; merge only after applicable review, scope verification and successful validation.
 6. After merge, re-open the repository in Markdown Explorer to read the new immutable snapshot.
 
 ## Scheduled task boundary

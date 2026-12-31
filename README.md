@@ -1,6 +1,6 @@
 # techDigest
 
-A public, source-linked archive of technology, cybersecurity, infrastructure and space-science briefings, designed for [Markdown Explorer v2](https://github.com/sreesreejuks/markdown-explorer-v2).
+A public, source-linked archive of technology, cybersecurity, infrastructure, space-science and human-progress briefings, designed for [Markdown Explorer v2](https://github.com/sreesreejuks/markdown-explorer-v2).
 
 > **Editorial status:** Daily briefings are proposed through reviewed pull requests; published editions appear after merge. Articles are research summaries, not production change approvals.
 
@@ -9,6 +9,7 @@ A public, source-linked archive of technology, cybersecurity, infrastructure and
 - **[Latest technology & security briefing](latest.md)**
 - [Technology & security archive](technology-security/README.md)
 - [Astrophysics archive](astrophysics/README.md)
+- **[Humanity in Progress — weekly archive](humanity-in-progress/README.md)**
 - [Daily briefing template](templates/daily-briefing.md)
 - [Weekly astrophysics template](templates/weekly-briefing.md)
 - [Publishing guidelines](docs/publishing-guidelines.md)
@@ -31,7 +32,7 @@ This repository uses standard Markdown only: headings, ordinary relative links, 
 
 - Never commit directly to `main` or `master`. Create a descriptive feature branch, then a pull request.
 - Review sources, dates, accuracy and links before merging.
-- Scheduled research may propose content-only PRs; merging remains manual until the guarded auto-merge policy is enabled.
+- Scheduled daily tech and weekly Humanity in Progress PRs may merge automatically only after validation and exact content-scope checks. Infrastructure and exceptional changes require review.
 - Cite original sources; write new summaries rather than mirroring copyrighted articles.
 - See [publishing guidelines](docs/publishing-guidelines.md) for the detailed process.
 
