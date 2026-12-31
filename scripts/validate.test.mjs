@@ -9,3 +9,6 @@ test('reject additional file changes',()=>assert.ok(validate(files,{...opts,chan
 test('reject broken links and anchor',()=>assert.ok(validate({...files,[p]:files[p]+'\n[Broken](missing.md)\n[Anchor](#absent)\n'},opts).length>=2));
 test('reject missing index and placeholder',()=>assert.ok(validate({...files,'latest.md':'# Latest\n',[p]:files[p]+'\nYYYY-MM-DD'},opts).length>=2));
 test('reject invalid archive dates',()=>assert.ok(validate({...files,'technology-security/2027/02-february/2027-02-30.md':files[p]}).length));
+
+test('non-daily validation feature branch is not treated as an edition',()=>assert.deepEqual(validate(files,{branch:'feature/digest-validation',changes:[]}),[]));
+test('reject malformed date-like daily branch',()=>assert.ok(validate(files,{branch:'feature/digest-2027-02-30',changes:opts.changes}).length));

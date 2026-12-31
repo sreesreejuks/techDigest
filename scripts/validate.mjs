@@ -38,7 +38,7 @@ export function validate(files,{branch="",changes=[]}={}){
  }
  const latest=editions["technology-security"].sort((a,b)=>b.d.localeCompare(a.d))[0];
  if(!latest||!files["latest.md"]||!links(files["latest.md"]).includes(latest.p))fail("latest.md","must link to newest daily edition");
- if(branch.startsWith("feature/digest-")){
+ if(/^feature\/digest-\d/.test(branch)){
   const d=branch.slice(15);if(!validDate(d))fail(branch,"invalid branch date");
   else{const expected=new Map([[editionPath("technology-security",d),"A"],["technology-security/README.md","M"],["latest.md","M"]]);for(const [status,p] of changes){if(expected.get(p)!==status)fail(p,`unexpected change (${status})`);expected.delete(p)}for(const p of expected.keys())fail(p,"required change missing");if(latest?.d!==d)fail(branch,"daily edition must be newest")}
  }
