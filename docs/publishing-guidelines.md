@@ -21,7 +21,7 @@ Public technical news, security advisories, cloud/platform engineering, AI, open
 
 ## Repository conventions
 
-- Daily security path: `technology-security/YYYY/MM-month/YYY Y-MM-DD.md` (**actual filename format** `YYYY-MM-DD.md`; no spaces).
+- Daily security path: `technology-security/YYYY/MM-month/YYYY-MM-DD.md`.
 - Example: `technology-security/2026/12-december/2026-12-31.md`.
 - Weekly space-science path: `astrophysics/YYYY/MM-month/YYYY-MM-DD.md`.
 - `latest.md` links to the newest **merged** daily edition; never add a new entry until the article is actually published.
