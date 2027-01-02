@@ -4,7 +4,7 @@ A weekly, evidence-led briefing on people making the world better through discov
 
 ## Latest editions
 
-No editions published yet. Editions will be organized by publication year and month, newest first.
+- [2027-01-02 — Humanity in Progress](2027/01-january/2027-01-02.md)
 
 ## What we cover
 
